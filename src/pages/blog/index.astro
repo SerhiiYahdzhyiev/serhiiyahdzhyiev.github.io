@@ -13,14 +13,11 @@ function formatDate(d: Date) {
     day: "numeric",
   });
 }
-
-// Collect all unique tags
-const allTags = [...new Set(posts.flatMap((p) => p.data.tags))].sort();
 ---
 
 <Page
-  title="Blog — SY"
-  description="Writing about software, music, and whatever overlaps."
+  title="SY | Blog"
+  description="Writing about software, music, and all the things in between"
 >
   <div class="blog-index">
     <header class="blog-index__header">

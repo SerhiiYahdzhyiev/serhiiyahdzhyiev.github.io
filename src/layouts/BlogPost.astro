@@ -1,5 +1,6 @@
 ---
 import Page from "./Page.astro";
+import type { Seo } from "../data/seo";
 
 interface Props {
   title: string;
@@ -7,7 +8,7 @@ interface Props {
   publishedAt: Date;
   updatedAt?: Date;
   tags?: string[];
-  readTime?: number;
+  seo?: Seo;
 }
 
 const {
@@ -16,7 +17,7 @@ const {
   publishedAt,
   updatedAt,
   tags = [],
-  readTime,
+  seo,
 } = Astro.props;
 
 function formatDate(d: Date) {
@@ -28,18 +29,18 @@ function formatDate(d: Date) {
 }
 ---
 
-<Page title={`${title} — SY Blog`} description={description}>
+<Page
+  title={`${title} | SY Blog`}
+  description={description}
+  seo={{ ...seo, keywords: seo?.keywords ?? tags }}
+  article={{ title, publishedAt, updatedAt }}
+>
   <article class="blog-post">
     <header class="blog-post__header">
       <div class="blog-post__meta">
         <time datetime={publishedAt.toISOString()} class="blog-post__date">
           {formatDate(publishedAt)}
         </time>
-        {
-          readTime && (
-            <span class="blog-post__read-time">{readTime} min read</span>
-          )
-        }
         {
           updatedAt && (
             <span class="blog-post__updated">
@@ -149,6 +150,14 @@ function formatDate(d: Date) {
     background: var(--clr-surface-2);
     padding: 0.1em 0.35em;
     border-radius: var(--rd-sm);
+  }
+
+  .blog-post__body :global(a) {
+    text-decoration: none;
+    color: var(--clr-accent);
+  }
+  .blog-post__body :global(a:hover) {
+    text-decoration: underline;
   }
 
   .blog-post__body :global(pre code) {

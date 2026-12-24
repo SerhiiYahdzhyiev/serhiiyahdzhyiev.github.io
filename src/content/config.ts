@@ -1,4 +1,5 @@
 import { defineCollection, z } from "astro:content";
+import { seoSchema } from "../data/seo";
 
 const blog = defineCollection({
   type: "content",
@@ -9,6 +10,7 @@ const blog = defineCollection({
     updatedAt: z.coerce.date().optional(),
     tags: z.array(z.string()).default([]),
     draft: z.boolean().default(false),
+    seo: seoSchema.optional(),
   }),
 });
 

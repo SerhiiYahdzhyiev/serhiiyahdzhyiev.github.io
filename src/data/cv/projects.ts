@@ -1,7 +1,66 @@
 export const projects = [
   {
+    title: "Climate Adaptation Platform Consulting",
+    period: "Sept 2026 - present",
+    organization: "NDA",
+    tags: [],
+    list: ["Consulting and support on software design and technical solutions"],
+    tools: [],
+  },
+  {
+    title: "Climate Adaptation Platform",
+    period: "Mar 2026 - Aug 2026",
+    organization: "NDA",
+    tags: [],
+    list: [
+      "Designed the overall platform architecture and component interactions",
+      "Developed and maintained the frontend SPA and backend services",
+      "Developed ETL pipelines and STAC-compliant geospatial APIs",
+      "Configured infrastructure, CI/CD pipelines, and end-to-end testing",
+      "Collaborated with researchers on internal tools and SDKs",
+    ],
+    tools: [
+      "Python",
+      "TypeScript",
+      "React",
+      "Dagster",
+      "Supabase",
+      "PostgreSQL",
+      "GCP",
+      "Docker",
+      "Terraform",
+      "OpenTofu",
+      "Playwright",
+      "GitHub Actions",
+    ],
+  },
+  {
+    title: "AI-Agent-Based ERP System",
+    period: "Jan 2026 - Feb 2026",
+    organization: "NDA",
+    tags: [],
+    list: [
+      "Designed an LLM-based multi-agent system for business processes",
+      "Developed agent workflows and an agentic user interface",
+      "Designed hosting and benchmarking infrastructure for language models",
+      "Created architecture documentation and a prototype demonstration",
+    ],
+    tools: [
+      "Python",
+      "React",
+      "FastAPI",
+      "Pydantic",
+      "LangChain",
+      "LangGraph",
+      "CopilotKit",
+      "Ollama",
+      "vLLM",
+      "Azure",
+    ],
+  },
+  {
     title: "Further Development of the S3 Storage Frontend Data Organizer",
-    period: "June 2025 — Dec 2025",
+    period: "June 2025 - Dec 2025",
     organization: "GFZ Potsdam, Helmholtz Association",
     tags: ["Open Source"],
     list: [
@@ -34,7 +93,7 @@ export const projects = [
   },
   {
     title: "MVP SPA for S3-based Datalake Implementation",
-    period: "Nov 2024 — Sept 2025",
+    period: "Nov 2024 - Sept 2025",
     organization: "GFZ Potsdam",
     tags: ["Open Source"],
     list: [
@@ -63,7 +122,7 @@ export const projects = [
   },
   {
     title: "Development of the EMA Framework",
-    period: "Mar 2023 — present",
+    period: "Mar 2024 - Jan 2026",
     organization: "Perfacct GmbH, Potsdam",
     tags: ["Open Source"],
     list: [
@@ -88,7 +147,7 @@ export const projects = [
   },
   {
     title: "Development of the RTV Framework",
-    period: "July 2024 — present",
+    period: "Mar 2024 - Jan 2026",
     organization: "Perfacct GmbH, Potsdam",
     tags: ["Open Source"],
     list: [
@@ -101,7 +160,7 @@ export const projects = [
   },
   {
     title: "Development of the EPS (EMA Plugin for Slurm)",
-    period: "Oct 2024 — present",
+    period: "Mar 2024 - Jan 2026",
     organization: "Perfacct GmbH, Potsdam",
     tags: ["Open Source"],
     list: [
@@ -115,7 +174,7 @@ export const projects = [
   },
   {
     title: "Development of the EPS Services Ecosystem",
-    period: "Oct 2024 — present",
+    period: "Mar 2024 - Jan 2026",
     organization: "Perfacct GmbH, Potsdam",
     tags: ["Open Source"],
     list: [
@@ -136,7 +195,7 @@ export const projects = [
   },
   {
     title: "CRM-like Dashboard for B2B Clients",
-    period: "Mar 2021 — Mar 2023",
+    period: "Mar 2021 - Mar 2023",
     organization: "Periodix Inc., Dnipro",
     tags: [],
     list: [
@@ -158,7 +217,7 @@ export const projects = [
   },
   {
     title: "Set of Chrome Browser Extensions for Automation and Web Scraping",
-    period: "Mar 2021 — Mar 2023",
+    period: "Mar 2021 - Mar 2023",
     organization: "Periodix Inc., Dnipro",
     tags: [],
     list: [
@@ -177,7 +236,7 @@ export const projects = [
   },
   {
     title: "Set of NLP and Advanced Text Search Backend Services",
-    period: "Mar 2021 — Mar 2023",
+    period: "Mar 2021 - Mar 2023",
     organization: "Periodix Inc., Dnipro",
     tags: [],
     list: [
@@ -204,7 +263,7 @@ export const projects = [
   },
   {
     title: "Main Stateless Frontend for the Periodix Platform",
-    period: "Mar 2021 — Mar 2023",
+    period: "Mar 2021 - Mar 2023",
     organization: "Periodix Inc., Dnipro",
     tags: [],
     list: [
@@ -222,7 +281,7 @@ export const projects = [
   },
   {
     title: "Classification Models Management Service",
-    period: "Mar 2021 — Mar 2023",
+    period: "Mar 2021 - Mar 2023",
     organization: "Periodix Inc., Dnipro",
     tags: [],
     list: [

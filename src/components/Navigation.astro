@@ -2,6 +2,7 @@
 const navLinks = [
   { href: "/", label: "Home" },
   { href: "/cv/", label: "Bio" },
+  { href: "/blog/", label: "Blog" },
   { href: "/music/", label: "Music" },
   { href: "/videos/", label: "Videos" },
 ];
@@ -127,13 +128,32 @@ function isActive(href: string) {
     }
 
     .nav__link {
-      font-size: var(--fs-0);
+      font-size: var(--fs-1);
       font-family: var(--ff-mono);
       text-decoration: none;
       color: var(--clr-text-muted);
       letter-spacing: 0.05em;
       text-transform: uppercase;
       transition: color 0.15s ease;
+    }
+
+    .nav__link:after {
+      content: '';
+      display: block;
+      width: 0;
+      height: 1px;
+      background-color: currentColor;
+      transition: width ease-in-out 200ms;
+    }
+
+    .nav__link--active:after,
+    .nav__link:hover:after {
+      content: '';
+      display: block;
+      width: 100%;
+      height: 1px;
+      background-color: currentColor;
+      transition: width ease-in-out 200ms;
     }
 
     .nav__link:hover,

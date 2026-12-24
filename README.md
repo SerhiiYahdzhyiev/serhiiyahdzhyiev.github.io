@@ -1,4 +1,4 @@
-# [SY] — Personal Website
+# [SY] | Personal Website
 
 Personal site for Serhii Yahdzhyiev. Built with Astro, deployed to GitHub Pages.
 
@@ -62,8 +62,32 @@ description: "Short description"
 publishedAt: 2025-01-15
 tags: ["tag"]
 draft: false
+seo:
+  title: "Custom search and social title"
+  description: "Custom search and social description"
+  keywords: ["first topic", "second topic"]
+  image: "/images/post-cover.jpg"
+  canonical: "https://example.com/original-post"
+  robots: "noindex, nofollow"
+  jsonLd:
+    headline: "Custom structured-data headline"
 ---
 ```
+
+All `seo` fields are optional. Without overrides, the post's title,
+description, tags, dates and the site author's name populate its metadata and
+`BlogPosting` structured data. `seo.keywords` replaces the tags for SEO;
+`image` may be an absolute URL or a path under `public/`. Canonical URLs
+default to the page URL from `astro.config.ts`, without query parameters.
+Only set `canonical` when the preferred URL is different.
+
+`jsonLd` is a shallow set of overrides for the generated Schema.org object:
+for example, `headline`, `author`, or `@type`. Nested objects replace the
+corresponding generated object rather than merging with it. Other pages can
+pass the same `seo` object to the `Page` layout; they generate `WebPage`
+structured data by default. Site-wide defaults are in `src/data/seo.ts`.
+Keywords are provided for consumers that use them; Google does not use the
+keywords meta tag for ranking.
 
 ### Music tracks
 

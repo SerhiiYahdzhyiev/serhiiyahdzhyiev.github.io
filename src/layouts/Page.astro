@@ -2,17 +2,30 @@
 import Base from "./base.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
+import type { Seo } from "../data/seo";
 
 interface Props {
   title?: string;
   description?: string;
   ogImage?: string;
+  seo?: Seo;
+  article?: {
+    title: string;
+    publishedAt: Date;
+    updatedAt?: Date;
+  };
 }
 
-const { title, description, ogImage } = Astro.props;
+const { title, description, ogImage, seo, article } = Astro.props;
 ---
 
-<Base title={title} description={description} ogImage={ogImage}>
+<Base
+  title={title}
+  description={description}
+  ogImage={ogImage}
+  seo={seo}
+  article={article}
+>
   <Header />
   <main>
     <slot />

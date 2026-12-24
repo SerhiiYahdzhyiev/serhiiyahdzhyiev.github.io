@@ -1,5 +1,6 @@
 ---
 import Page from "./Page.astro";
+import type { Seo } from "../data/seo";
 
 interface Props {
   title: string;
@@ -7,7 +8,7 @@ interface Props {
   publishedAt: Date;
   updatedAt?: Date;
   tags?: string[];
-  readTime?: number;
+  seo?: Seo;
 }
 
 const {
@@ -16,7 +17,7 @@ const {
   publishedAt,
   updatedAt,
   tags = [],
-  readTime,
+  seo,
 } = Astro.props;
 
 function formatDate(d: Date) {
@@ -28,18 +29,18 @@ function formatDate(d: Date) {
 }
 ---
 
-<Page title={`${title} — SY Blog`} description={description}>
+<Page
+  title={`${title} | SY Blog`}
+  description={description}
+  seo={{ ...seo, keywords: seo?.keywords ?? tags }}
+  article={{ title, publishedAt, updatedAt }}
+>
   <article class="blog-post">
     <header class="blog-post__header">
       <div class="blog-post__meta">
         <time datetime={publishedAt.toISOString()} class="blog-post__date">
           {formatDate(publishedAt)}
         </time>
-        {
-          readTime && (
-            <span class="blog-post__read-time">{readTime} min read</span>
-          )
-        }
         {
           updatedAt && (
             <span class="blog-post__updated">
@@ -74,7 +75,7 @@ function formatDate(d: Date) {
   }
 
   .blog-post__header {
-    margin-bottom: var(--sp-8);
+    margin-bottom: var(--sp-6);
     border-bottom: 1px solid var(--clr-border-subtle);
     padding-bottom: var(--sp-6);
   }
@@ -95,8 +96,8 @@ function formatDate(d: Date) {
   }
 
   .blog-post__description {
-    font-size: var(--fs-2);
-    color: var(--clr-text-secondary);
+    font-size: var(--fs-1);
+    color: var(--clr-text-muted);
     margin: 0 0 var(--sp-5);
     line-height: var(--lh-body);
   }
@@ -113,10 +114,12 @@ function formatDate(d: Date) {
   :global(.tag) {
     font-family: var(--ff-mono);
     font-size: var(--fs-0);
-    padding: 0.2em 0.6em;
-    border: 1px solid var(--clr-border-strong);
-    border-radius: var(--rd-sm);
-    color: var(--clr-text-muted);
+    font-weight: var(--fw-bold);
+    padding: 0.1em 0.6em;
+    border: 1px solid var(--clr-accent);
+    background-color: var(--clr-accent-soft);
+    border-radius: var(--rd-md);
+    color: var(--clr-accent);
   }
 
   .blog-post__body :global(p) {
@@ -126,8 +129,8 @@ function formatDate(d: Date) {
 
   .blog-post__body :global(h2),
   .blog-post__body :global(h3) {
-    margin-top: var(--sp-7);
-    margin-bottom: var(--sp-4);
+    margin-top: var(--sp-6);
+    margin-bottom: var(--sp-6);
   }
 
   .blog-post__body :global(pre) {
@@ -147,6 +150,14 @@ function formatDate(d: Date) {
     background: var(--clr-surface-2);
     padding: 0.1em 0.35em;
     border-radius: var(--rd-sm);
+  }
+
+  .blog-post__body :global(a) {
+    text-decoration: none;
+    color: var(--clr-accent);
+  }
+  .blog-post__body :global(a:hover) {
+    text-decoration: underline;
   }
 
   .blog-post__body :global(pre code) {

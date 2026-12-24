@@ -5,6 +5,25 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## 0.2.0
+
+### Added
+
+- `hello_world` blog post
+- Hover effect for navigation links
+- Generated meta tags and json+ld schemas for pages
+
+### Changed
+
+- Enabled blog layouts and navigation
+- Updated videos content
+- Updated CV and projects list
+- Add (hidden) `h1` elements to core pages
+
+### Removed
+
+- Emtpy unused files from `styles/mixins`
+
 ## 0.1.1
 
 ### Added

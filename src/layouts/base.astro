@@ -1,17 +1,49 @@
 ---
 import Head from "../components/Head.astro";
+import { main } from "../data/main";
+import { seoDefaults, type Seo } from "../data/seo";
 
 interface Props {
   title?: string;
   description?: string;
   ogImage?: string;
+  seo?: Seo;
+  article?: {
+    title: string;
+    publishedAt: Date;
+    updatedAt?: Date;
+  };
 }
 
-const {
-  title = "SY",
-  description = "Personal website of Serhii Yahdzhyiev — software engineer and musician.",
-  ogImage,
-} = Astro.props;
+const { seo = {}, article } = Astro.props;
+const title = seo.title ?? Astro.props.title ?? seoDefaults.title;
+const description =
+  seo.description ?? Astro.props.description ?? seoDefaults.description;
+const canonical =
+  seo.canonical ?? new URL(Astro.url.pathname, Astro.site ?? Astro.url).href;
+const image = seo.image ?? Astro.props.ogImage;
+const imageUrl = image
+  ? new URL(image, Astro.site ?? Astro.url).href
+  : undefined;
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": article ? "BlogPosting" : "WebPage",
+  url: canonical,
+  name: title,
+  description,
+  ...(imageUrl && { image: imageUrl }),
+  ...(seo.keywords?.length && { keywords: seo.keywords.join(", ") }),
+  ...(article && {
+    headline: article.title,
+    datePublished: article.publishedAt.toISOString(),
+    ...(article.updatedAt && {
+      dateModified: article.updatedAt.toISOString(),
+    }),
+    author: { "@type": "Person", name: main.full_name },
+  }),
+  ...seo.jsonLd,
+};
+const jsonLdText = JSON.stringify(jsonLd).replace(/</g, "\\u003c");
 ---
 
 <html lang="en">
@@ -37,14 +69,43 @@ const {
 
     <title>{title}</title>
     <meta name="description" content={description} />
+    {
+      seo.keywords?.length && (
+        <meta name="keywords" content={seo.keywords.join(", ")} />
+      )
+    }
+    {seo.robots && <meta name="robots" content={seo.robots} />}
+    <link rel="canonical" href={canonical} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="SY" />
-    {ogImage && <meta property="og:image" content={ogImage} />}
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:type" content={article ? "article" : "website"} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content={seoDefaults.siteName} />
+    {imageUrl && <meta property="og:image" content={imageUrl} />}
+    {
+      article && (
+        <meta
+          property="article:published_time"
+          content={article.publishedAt.toISOString()}
+        />
+      )
+    }
+    {
+      article?.updatedAt && (
+        <meta
+          property="article:modified_time"
+          content={article.updatedAt.toISOString()}
+        />
+      )
+    }
+    <meta
+      name="twitter:card"
+      content={imageUrl ? "summary_large_image" : "summary"}
+    />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
+    {imageUrl && <meta name="twitter:image" content={imageUrl} />}
+    <script type="application/ld+json" set:html={jsonLdText} />
 
     <!-- Preload critical fonts -->
     <link

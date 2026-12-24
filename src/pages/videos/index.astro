@@ -6,11 +6,12 @@ import { main } from "../../data/main.ts";
 ---
 
 <Page
-  title="Videos — SY"
-  description="Video performances and sessions by Serhii Yahdzhyiev."
+  title="SY | Videos"
+  description="Video performances and sessions by Serhii Yahdzhyiev"
 >
   <div class="videos-page">
     <header class="videos-page__header">
+      <h1 class="d-none">Videos</h1>
       <p class="videos-page__lead">
         Performances, sessions, and experiments on video.
       </p>
@@ -140,5 +141,10 @@ import { main } from "../../data/main.ts";
     font-family: var(--ff-mono);
     font-size: var(--fs-0);
     color: var(--clr-text-muted);
+  }
+  @media (max-width: 768px) {
+    .video-grid {
+      grid-template-columns: unset;
+    }
   }
 </style>

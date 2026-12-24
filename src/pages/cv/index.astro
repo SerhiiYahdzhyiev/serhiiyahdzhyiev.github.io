@@ -18,8 +18,8 @@ const tabs = [
 ---
 
 <Page
-  title="Bio — SY"
-  description="Background, experience, and skills of Serhii Yahdzhyiev."
+  title="SY | CV"
+  description="Background, experience, and skills of Serhii Yahdzhyiev"
 >
   <div class="cv-page">
     <header class="cv-page__header">
@@ -161,10 +161,12 @@ const tabs = [
                   <li>{point}</li>
                 ))}
               </ul>
-              <p class="entry__tools">
-                <span class="entry__tools-label">Tools:</span>
-                {project.tools.join(" · ")}
-              </p>
+              {project.tools.length > 0 && (
+                <p class="entry__tools">
+                  <span class="entry__tools-label">Tools:</span>
+                  {project.tools.join(" · ")}
+                </p>
+              )}
             </li>
           ))
         }

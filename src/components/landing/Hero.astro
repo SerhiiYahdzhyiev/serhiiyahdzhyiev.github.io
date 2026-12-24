@@ -10,12 +10,14 @@ import Portrait from "../Portrait.astro";
       <p class="hero__full-name">{main.full_name}</p>
       <p class="hero__tagline">{main.title}</p>
       <p class="hero__bio">
-      ... or just a guy who likes to be good at things he does.<br/>
+      ... or just a guy who likes to be good at things he does.
+      <br class="hero__bio_breaker"/>
       Here you can check (some of them) out.
       </p>
       <div class="hero__actions">
         <a href="/cv/" class="btn btn--primary">Bio & CV</a>
         <a href="/music/" class="btn btn--ghost">Music</a>
+        <a href="/videos/" class="btn btn--ghost">Videos</a>
         <a href="/blog/" class="btn btn--ghost">Blog</a>
       </div>
     </div>
@@ -128,8 +130,29 @@ import Portrait from "../Portrait.astro";
       grid-template-columns: 1fr;
     }
 
+    .hero__content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
     .hero__portrait {
       display: none;
+    } 
+    .hero__bio {
+      text-align: center;
+    }
+    .hero__bio_breaker {
+      display: none;
+    }
+    .hero__actions {
+      width: 100%;
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: center;
+    }
+    .hero__actions .btn {
+      justify-content: center;
     }
   }
 </style>

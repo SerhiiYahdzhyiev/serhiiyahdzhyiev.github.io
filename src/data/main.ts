@@ -1,6 +1,6 @@
 export const main = {
   full_name: "Serhii Yahdzhyiev",
-  handle: "[SY]",
+  handle: "[ SY ]",
   title: "Software Engineer & Musician",
   location: "Potsdam, Germany",
   email: "syahdzyiev@gmail.com",

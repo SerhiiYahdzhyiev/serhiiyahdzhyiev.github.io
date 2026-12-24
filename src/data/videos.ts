@@ -7,6 +7,26 @@ export interface Video {
 
 export const videos: Video[] = [
   {
+    youtubeId: "El9Za6Ayyfg",
+    title: "[SY's Cover] Gel - Honed Blade + Dicey",
+    year: 2026,
+  },
+  {
+    youtubeId: "2JDJ79ts0GI",
+    title: "[SY's Cover] - Marmozets - Weird and Wonderful",
+    year: 2026,
+  },
+  {
+    youtubeId: "ILOCcSnA1Zk",
+    title: "[SY's Drum Playthrough] - Бузувір - Одмінок",
+    year: 2026,
+  },
+  {
+    youtubeId: "Oir5_TegtvQ",
+    title: "[SY's Drum Playthrough] - Afterphase Project - Gift Of Chaos",
+    year: 2026,
+  },
+  {
     youtubeId: "hlQyBQovCYw",
     title: "[SY's Cover] - Teenage Wrist - Dweeb",
     year: 2026,

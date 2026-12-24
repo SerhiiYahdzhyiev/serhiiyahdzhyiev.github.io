@@ -10,14 +10,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 ### Added
 
 - `hello_world` blog post
-- hover effect for navigation links
-- generated meta tags and json+ld schemas for pages
+- Hover effect for navigation links
+- Generated meta tags and json+ld schemas for pages
 
 ### Changed
 
 - Enabled blog layouts and navigation
 - Updated videos content
-- Update CV and projects list
+- Updated CV and projects list
+- Add (hidden) `h1` elements to core pages
+
+### Removed
+
+- Emtpy unused files from `styles/mixins`
 
 ## 0.1.1
 

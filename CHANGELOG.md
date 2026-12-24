@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 - `hello_world` blog post
 - hover effect for navigation links
+- generated meta tags and json+ld schemas for pages
 
 ### Changed
 

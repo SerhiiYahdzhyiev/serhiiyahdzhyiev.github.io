@@ -1,8 +1,8 @@
 export const experience = [
   {
-    company: "PERFACCT GmbH — Potsdam, Germany",
+    company: "PERFACCT GmbH (Potsdam, Germany)",
     title: "Fullstack Software Engineer",
-    period: "Jan 2026 — present",
+    period: "Jan 2026 - present",
     list: [
       "Fullstack Web Development",
       "System Development / HPC",
@@ -11,9 +11,9 @@ export const experience = [
     ],
   },
   {
-    company: "PERFACCT GmbH — Potsdam, Germany",
+    company: "PERFACCT GmbH (Potsdam, Germany)",
     title: "Working Student Fullstack Software Engineer",
-    period: "Mar 2023 — Dec 2025",
+    period: "Mar 2023 - Dec 2025",
     list: [
       "Fullstack Web Development",
       "System Development / HPC",
@@ -22,9 +22,9 @@ export const experience = [
     ],
   },
   {
-    company: "Periodix, Inc. — USA",
+    company: "Periodix, Inc. (USA)",
     title: "Junior Fullstack Software Engineer",
-    period: "Mar 2021 — Mar 2023",
+    period: "Mar 2021 - Mar 2023",
     list: [
       "Fullstack Web Development",
       "Data Science",
@@ -33,9 +33,9 @@ export const experience = [
     ],
   },
   {
-    company: "Periodix, Inc. — USA",
+    company: "Periodix, Inc. (USA)",
     title: "Sales Department Representative",
-    period: "May 2020 — Mar 2021",
+    period: "May 2020 - Mar 2021",
     list: [
       "Lead generation processes",
       "Client communication",
@@ -43,27 +43,27 @@ export const experience = [
     ],
   },
   {
-    company: "P&O — Australia",
+    company: "P&O (Australia)",
     title: "Showband Musician",
-    period: "Jan 2020 — May 2020",
+    period: "Jan 2020 - May 2020",
     list: [
       "Production shows, dance sets, guest artist performances",
       "Cruise ship crew duties (drills, trainings)",
     ],
   },
   {
-    company: "Seven Seas Productions — Belgium",
+    company: "Seven Seas Productions (Belgium)",
     title: "Showband Musician",
-    period: "Apr 2019 — Sept 2019",
+    period: "Apr 2019 - Sept 2019",
     list: [
       "Production shows, dance sets, guest artist performances",
       "Cruise ship crew duties (drills, trainings)",
     ],
   },
   {
-    company: "Phoenix Reisen GmbH — Germany",
+    company: "Phoenix Reisen GmbH (Germany)",
     title: "Showband Musician",
-    period: "June 2018 — Sept 2018",
+    period: "June 2018 - Sept 2018",
     list: [
       "Production shows, dance sets, guest artist performances",
       "Cruise ship crew duties (drills, trainings)",

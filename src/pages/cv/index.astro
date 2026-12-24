@@ -161,10 +161,12 @@ const tabs = [
                   <li>{point}</li>
                 ))}
               </ul>
-              <p class="entry__tools">
-                <span class="entry__tools-label">Tools:</span>
-                {project.tools.join(" · ")}
-              </p>
+              {project.tools.length > 0 && (
+                <p class="entry__tools">
+                  <span class="entry__tools-label">Tools:</span>
+                  {project.tools.join(" · ")}
+                </p>
+              )}
             </li>
           ))
         }

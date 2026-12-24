@@ -74,7 +74,7 @@ function formatDate(d: Date) {
   }
 
   .blog-post__header {
-    margin-bottom: var(--sp-8);
+    margin-bottom: var(--sp-6);
     border-bottom: 1px solid var(--clr-border-subtle);
     padding-bottom: var(--sp-6);
   }
@@ -95,8 +95,8 @@ function formatDate(d: Date) {
   }
 
   .blog-post__description {
-    font-size: var(--fs-2);
-    color: var(--clr-text-secondary);
+    font-size: var(--fs-1);
+    color: var(--clr-text-muted);
     margin: 0 0 var(--sp-5);
     line-height: var(--lh-body);
   }
@@ -113,10 +113,12 @@ function formatDate(d: Date) {
   :global(.tag) {
     font-family: var(--ff-mono);
     font-size: var(--fs-0);
-    padding: 0.2em 0.6em;
-    border: 1px solid var(--clr-border-strong);
-    border-radius: var(--rd-sm);
-    color: var(--clr-text-muted);
+    font-weight: var(--fw-bold);
+    padding: 0.1em 0.6em;
+    border: 1px solid var(--clr-accent);
+    background-color: var(--clr-accent-soft);
+    border-radius: var(--rd-md);
+    color: var(--clr-accent);
   }
 
   .blog-post__body :global(p) {
@@ -126,8 +128,8 @@ function formatDate(d: Date) {
 
   .blog-post__body :global(h2),
   .blog-post__body :global(h3) {
-    margin-top: var(--sp-7);
-    margin-bottom: var(--sp-4);
+    margin-top: var(--sp-6);
+    margin-bottom: var(--sp-6);
   }
 
   .blog-post__body :global(pre) {

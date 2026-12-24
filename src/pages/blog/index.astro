@@ -26,19 +26,9 @@ const allTags = [...new Set(posts.flatMap((p) => p.data.tags))].sort();
     <header class="blog-index__header">
       <h1>Blog</h1>
       <p class="blog-index__lead">
-        Writing about software, music production, and the things in between.
+        Writing about software, music, and all the things in between...
       </p>
     </header>
-
-    {
-      allTags.length > 0 && (
-        <div class="blog-index__tags">
-          {allTags.map((tag) => (
-            <span class="tag">{tag}</span>
-          ))}
-        </div>
-      )
-    }
 
     {
       posts.length === 0 ? (
@@ -92,8 +82,8 @@ const allTags = [...new Set(posts.flatMap((p) => p.data.tags))].sort();
   }
 
   .blog-index__lead {
-    font-size: var(--fs-2);
-    color: var(--clr-text-secondary);
+    font-size: var(--fs-1);
+    color: var(--clr-text-muted);
     margin: 0;
     line-height: var(--lh-body);
   }
@@ -161,6 +151,17 @@ const allTags = [...new Set(posts.flatMap((p) => p.data.tags))].sort();
     flex-wrap: wrap;
   }
 
+  .post-card__tags .tag {
+    font-family: var(--ff-mono);
+    font-size: var(--fs-0);
+    font-weight: var(--fw-bold);
+    padding: 0.1em 0.6em;
+    border: 1px solid var(--clr-accent);
+    background-color: var(--clr-accent-soft);
+    border-radius: var(--rd-md);
+    color: var(--clr-accent);
+  }
+
   .post-card__title {
     font-size: var(--fs-3);
     color: var(--clr-text-primary);
@@ -171,7 +172,8 @@ const allTags = [...new Set(posts.flatMap((p) => p.data.tags))].sort();
 
   .post-card__desc {
     font-size: var(--fs-1);
-    color: var(--clr-text-secondary);
+    font-size: var(--fw-1);
+    color: var(--clr-text-muted);
     line-height: var(--lh-body);
     margin: 0 0 var(--sp-4);
     max-width: 65ch;
